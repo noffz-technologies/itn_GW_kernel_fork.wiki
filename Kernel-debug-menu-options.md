@@ -3,6 +3,7 @@ CONFIG_KALLSYMS=y
 CONFIG_KGDB=y
 CONFIG_DEBUG_INFO=y
 CONFIG_FRAME_POINTER=y
+ARCH_OPTIONAL_KERNEL_RWX=y
 # CONFIG_STRICT_KERNEL_RWX is not set
 # CONFIG_DEBUG_INFO_REDUCED is not set
 CONFIG_KGDB_SERIAL_CONSOLE=y
@@ -32,5 +33,6 @@ last -x | grep reboot
 journalctl -k -b -1
 journalctl -b -1
 sudo apt install linux-crashdump
+sudo insmod kgdboe.ko kallsyms_lookup_name_address=0x$(sudo cat /proc/kallsyms | grep 'T kallsyms_lookup_name' | awk '{print $1}') device_name=eth0
 
 ```
