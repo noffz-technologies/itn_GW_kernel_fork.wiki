@@ -35,7 +35,7 @@ journalctl -b -1
 sudo apt install linux-crashdump
 ```
 ```
-sudo insmod kgdboe.ko kallsyms_lookup_name_address=0x$(sudo cat /proc/kallsyms | grep 'T kallsyms_lookup_name' | awk '{print $1}') device_name=eth0
+sudo insmod kgdboe.ko kallsyms_lookup_name_address=0x$(sudo cat /proc/kallsyms | grep 'T kallsyms_lookup_name' | awk '{print $1}') device_name=eth0 kgdbwait=1
 
 ```
 ```
