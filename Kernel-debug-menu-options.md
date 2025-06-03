@@ -1,0 +1,27 @@
+```
+CONFIG_KALLSYMS=y
+CONFIG_KGDB=y
+CONFIG_DEBUG_INFO=y
+CONFIG_FRAME_POINTER=y
+# CONFIG_STRICT_KERNEL_RWX is not set
+# CONFIG_DEBUG_INFO_REDUCED is not set
+CONFIG_KGDB_SERIAL_CONSOLE=y
+CONFIG_KGDB_KDB=y
+CONFIG_MAGIC_SYSRQ=y
+
+
+LIB80211_DEBUG=y
+ATH11K_DEBUG=y
+```
+
+```
+scripts/config --enable CONFIG_KGDB \
+               --enable CONFIG_KGDB_KDB \
+               --enable CONFIG_KGDBOC_ETH \
+               --disable CONFIG_KGDB_SERIAL_CONSOLE \
+               --enable CONFIG_MAGIC_SYSRQ \
+               --enable CONFIG_DEBUG_INFO \
+               --enable CONFIG_FRAME_POINTER
+```
+
+In theory all is avaliable
