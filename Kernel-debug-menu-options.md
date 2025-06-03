@@ -38,3 +38,10 @@ sudo apt install linux-crashdump
 sudo insmod kgdboe.ko kallsyms_lookup_name_address=0x$(sudo cat /proc/kallsyms | grep 'T kallsyms_lookup_name' | awk '{print $1}') device_name=eth0
 
 ```
+set architecture aarch64
+```
+```
+target remote udp:192.168.40.225:31337
+```
+
+```
