@@ -25,3 +25,12 @@ scripts/config --enable CONFIG_KGDB \
 ```
 
 In theory all is avaliable
+
+## Debug last boot
+```
+last -x | grep reboot
+journalctl -k -b -1
+journalctl -b -1
+sudo apt install linux-crashdump
+
+```
